@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>印证 · 图像版权保护与篡改检测系统</title>
+<style>
+*{box-sizing:border-box} :root{--ink:#102f35;--green:#006e60;--muted:#526d70;--line:#d9e2df;--red:#b13421}
+body{margin:0;background:#f3f6f4;color:var(--ink);font:15px/1.6 "Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif}
+header{background:#10343b;color:white}header>div,main,footer{max-width:1180px;padding:0 26px;margin:auto}
+header>div,nav,.row,.tabs,figcaption{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header>div{height:74px}header b{letter-spacing:3px;font-size:25px}header span{color:#dcebea;border-left:1px solid #678a8b;padding-left:18px}
+header small{margin-left:auto;color:#9bdfc9}nav{gap:24px;margin-bottom:23px;border-bottom:1px solid #cadad6}
+button,.pick{border-radius:6px;background:white;border:1px solid #c4d3cf;font:inherit;cursor:pointer;color:var(--ink);padding:8px 15px;transition:background .15s}
+button:hover,.pick:hover{background:#e8f4ee;border-color:#628e83}button:disabled{cursor:wait;opacity:.52}button:focus-visible,.pick:focus-within{outline:3px solid #db812d}
+button.on,.main{background:var(--green);color:white;border-color:var(--green);font-weight:600}
+.main:hover,button.on:hover{background:#06584f}
+nav button,nav button:hover,nav button.on,nav button.on:hover{background:none;color:var(--muted);padding:16px 3px 13px;border:0;border-bottom:3px solid transparent;border-radius:0;font-size:16px}
+nav button.on,nav button:hover{border-color:var(--green);color:var(--green)}
+h1{font-size:25px;margin:0 0 3px;letter-spacing:.5px}p{margin:0;color:var(--muted)}.tabs{gap:8px;margin:17px 0 21px}.tabs button{padding:7px 13px;font-size:14px}
+.grid{display:grid;grid-template-columns:minmax(0,1.58fr) minmax(335px,1fr);gap:22px;align-items:start}
+figure,aside,.form,details{margin:0;border:1px solid var(--line);background:white;border-radius:12px;overflow:hidden}
+.stage{background:#e0e8e5;min-height:280px;display:grid;place-items:center}canvas{display:block;width:100%;max-height:53vh;object-fit:contain}
+figcaption{padding:12px 17px;color:var(--muted);font-size:13px;justify-content:space-between}
+aside{padding:20px 23px}h2{font-size:22px;margin:0;line-height:1.45}
+aside p{font-size:14px;margin-top:6px}dl{margin:15px 0 12px}
+dl>div{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid #e3ebe8}
+dt{color:var(--muted)}dd{margin:0;font-weight:bold;text-align:right;overflow-wrap:anywhere}.ok{color:var(--green)}.bad{color:var(--red)}
+.row{gap:8px}.row button{font-size:14px;padding:7px 10px}
+.form{padding:19px 22px;margin:17px 0 22px}.inputs{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end}
+.inputs label{min-width:170px;flex:1;font-size:14px;font-weight:bold}.inputs input{display:block;width:100%;margin-top:4px;border:1px solid #bdcdc9;padding:9px;border-radius:6px;background:#f9fbfa;font:inherit;color:var(--ink);font-weight:400;height:44px}
+input[type=file]::file-selector-button{border:0;border-radius:3px;background:#e4eeeb;color:var(--ink);cursor:pointer}small{font-size:13px}
+.form p,footer,details{font-size:13px}.form p{margin:12px 0 0}details{padding:13px 17px;margin:16px 0;color:var(--muted)}summary{cursor:pointer;font-weight:600}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.75 Consolas,monospace;color:#164a49}
+footer{padding-bottom:22px;color:#627778}#notice{margin:12px 0;padding:11px 15px;border-radius:6px;background:#fff1e5;color:#a32d1d}
+[hidden]{display:none!important}#signed{margin-top:12px}#signed .row{margin-top:8px}.mono{font:13px/1.6 Consolas,monospace;overflow-wrap:anywhere}
+@media(max-width:850px){.grid{grid-template-columns:1fr}header>div{height:auto;padding:14px}header small{display:none}header span{font-size:13px}main,footer{padding:0 14px}nav{gap:14px}nav button{font-size:15px}.stage{min-height:100px}canvas{max-height:unset}h1{font-size:22px}}
+</style></head>
+<body>
+<header><div><b>印证</b><span>图像版权保护与篡改检测系统</span><small>●　离线运行　图像仅在本机处理</small></div></header>
+<main>
+<nav><button id="demo" class="on">实验演示</button><button id="reg">作品登记</button><button id="audit">独立核验</button></nav>
+<section id="lab">
+<h1>同一张照片，哪些地方变了？</h1><p>切换处理方式，分别观察清单签名、水印编号和图像内容。每次实验都从登记图开始。</p>
+<div class="tabs" id="modes">
+<button data-mode="base" class="on">登记原图</button><button data-mode="patch">局部改图</button><button data-mode="pixel">改动一个像素</button><button data-mode="jpeg">JPEG 压缩</button><button data-mode="fake">改写署名</button><button data-mode="wrong">错误公钥</button></div>
+</section>
+<section id="register" hidden><h1>登记作品并签发清单</h1>
+<div class="form"><div class="inputs">
+<label>原始照片<input type="file" id="input" accept="image/png,image/jpeg"></label>
+<label>署名<input type="text" id="author" maxlength="48" placeholder="填写本人或机构名称"></label>
+<label>作品名称<input type="text" id="title" maxlength="48" placeholder="自定义作品名称"></label>
+<button class="main" id="sign">嵌入水印并签名</button></div>
+<p>使用不透明的 PNG 或 JPEG，建议至少 256 × 256，最大 600 万像素、20 MiB。私钥仅在本页有效，刷新后将换新。请保存下方三份文件。</p>
+<div id="signed" hidden><b id="quality"></b><p class="mono" id="finger"></p>
+<div class="row"><button id="savePng">下载登记图 PNG</button><button id="saveJson">下载签名清单 JSON</button><button id="saveKey">下载公钥 SPKI</button><button class="main" id="tryOwn">用这张图做实验</button></div></div>
+</div></section>
+<section id="validate" hidden><h1>用独立取得的公钥核验文件</h1><div class="form"><div class="inputs">
+<label>待检图片<input type="file" id="target" accept="image/png,image/jpeg"></label>
+<label>签名清单<input type="file" id="record" accept=".json"></label>
+<label>发布者公钥<input type="file" id="key" accept=".spki,.der"></label><button class="main" id="check">开始核验</button></div>
+<p>请通过可信渠道核对公钥指纹。如果图片、清单和公钥都由同一陌生人提供，验签成功也无法确认其真实身份。</p>
+<p id="keyID" class="mono"></p></div></section>
+<div id="notice" role="alert" hidden></div>
+<div class="grid" id="display" hidden>
+<figure><div class="stage"><canvas id="view" aria-label="图像核验预览"></canvas></div>
+<figcaption><span id="imageLabel"></span><span id="imageSize"></span></figcaption></figure>
+<aside aria-live="polite"><h2 id="headline"></h2><p id="explain"></p>
+<dl><div><dt>清单签名</dt><dd id="signature"></dd></div><div><dt>水印编号</dt><dd id="match"></dd></div>
+<div><dt>差异块 / 总块数</dt><dd id="count"></dd></div><div><dt>差异块占比</dt><dd id="rate"></dd></div>
+<div><dt>登记署名</dt><dd id="who"></dd></div></dl>
+<div class="row" id="exports"><button id="toggle">隐藏标记</button><button id="saveMap">保存定位图</button><button id="saveReport">导出结果</button></div>
+</aside></div>
+<details id="detail" hidden><summary>核验详情与差异坐标</summary><pre id="fields"></pre></details>
+<details><summary>如何理解结果？</summary>
+<p>签名验证清单与所选公钥的关系，水印关联 128 位作品编号。系统按 32 × 32 像素分块，将解码后的 RGBA 值与签名清单比对。红框表示块内存在差异，不能据此判断修改动机。检测范围不含 EXIF 等元数据。</p>
+<p>图片应保持登记尺寸。JPEG 重编码可能改变全图，过度压缩也可能使编号无法完整恢复。清单采用紧凑 JSON，请原样保存。署名和签发时间来自登记者与本机时钟，仅用于演示。</p></details>
+<div class="row" id="restoreLine" hidden><button id="restore">恢复内置样例</button></div>
+</main>
+<footer>内置样图由 danielbuechele 拍摄，按 CC BY 2.0 使用，经水印和实验处理。Flickr 作品号 6061409035。<br>https://www.flickr.com/photos/danielbuechele/6061409035/　https://creativecommons.org/licenses/by/2.0/</footer>
+<script>/*CORE*/</script>
+<script>const fixture=/*DATA*/;</script>
+<script>/*UI*/</script>
+</body></html>

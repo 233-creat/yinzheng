@@ -1,0 +1,9 @@
+{
+  "node": "v24.24.0",
+  "os": "linux",
+  "arch": "x64",
+  "canvas": "0.1.100",
+  "checks": 34,
+  "fixed": "132f9d074a66f18533de970c6f8b10a2",
+  "passed": true
+}

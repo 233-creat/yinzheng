@@ -1,0 +1,5 @@
+PASS: P-256 signature and pinned SPKI digest
+issued.png 0 matching JSON coordinates
+patch.png 6 matching JSON coordinates
+pixel.png 1 matching JSON coordinates
+PASS: altered author rejected

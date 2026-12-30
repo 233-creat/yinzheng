@@ -1,0 +1,15 @@
+{
+  "name": "yinzheng-offline",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "test": "node tests/run.cjs && node tests/ui.cjs",
+    "build": "node build.cjs"
+  },
+  "devDependencies": {
+    "@napi-rs/canvas": "0.1.100"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

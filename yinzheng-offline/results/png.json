@@ -1,0 +1,16 @@
+{
+  "validSignature": true,
+  "author": "课程演示（非原作者）",
+  "title": "china",
+  "id": "132f9d074a66f18533de970c6f8b10a2",
+  "created": "2026-12-30T09:29:00.529Z",
+  "keyId": "cec8607306988b808cc4aa9b5d9c22aba202ac53fed613bdfda2d78f8af5eb11",
+  "recovered": "132f9d074a66f18533de970c6f8b10a2",
+  "errors": 0,
+  "ties": 0,
+  "matched": true,
+  "width": 640,
+  "height": 427,
+  "total": 280,
+  "changed": []
+}
